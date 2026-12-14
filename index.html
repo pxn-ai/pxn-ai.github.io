@@ -161,10 +161,14 @@ button { font: inherit; color: inherit; }
 }
 .site-nav a:hover { color: var(--text); background: rgba(255, 255, 255, .04); }
 .site-nav a.is-current { color: var(--text); }
-.site-nav a.is-current::after {
-  content: ""; position: absolute; left: 50%; bottom: 3px; width: 5px; height: 5px; margin-left: -2.5px;
-  border-radius: 50%; background: var(--copper); box-shadow: 0 0 10px var(--copper);
+/* active section: a short copper trace under the link */
+.site-nav a::after {
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--copper), var(--copper-hi)); box-shadow: 0 0 8px rgba(229, 142, 68, .55);
+  transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease);
 }
+.site-nav a.is-current::after { transform: scaleX(1); }
+.site-nav .nav-cv::after { display: none; }
 .site-nav .nav-cv { margin-left: 8px; color: #1B1206; background: var(--copper); font-weight: 650; }
 .site-nav .nav-cv:hover { background: var(--copper-hi); color: #1B1206; }
 .menu-btn { display: none; }
@@ -626,7 +630,9 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
   .site-nav a { font-size: clamp(30px, 9vw, 44px); font-weight: 800; font-stretch: 112%; color: var(--text); padding: 10px 4px; }
   .site-nav .nav-cv { margin: 20px 0 0; justify-content: center; font-size: 20px; padding: 16px; }
   .site-nav.open li { animation: slideIn .6s var(--ease) both; animation-delay: calc(var(--n) * 60ms); }
-  .site-nav a.is-current::after { left: auto; right: 6px; top: 50%; bottom: auto; margin-top: -3px; width: 7px; height: 7px; }
+  .site-nav a { transition: color .3s ease, padding-left .45s var(--ease); }
+  .site-nav a::after { left: 4px; right: auto; top: 50%; bottom: auto; width: 14px; height: 3px; margin-top: -1.5px; }
+  .site-nav a.is-current { color: var(--copper-hi); padding-left: 30px; }
   @keyframes slideIn { from { opacity: 0; transform: translateY(18px); } }
   .nav-shell { z-index: 1; }
 }
