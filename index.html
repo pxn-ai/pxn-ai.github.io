@@ -387,6 +387,33 @@ h2 .w > span { display: inline-block; }
   background: linear-gradient(180deg, rgba(19, 29, 46, .72), rgba(11, 17, 28, .72));
 }
 
+/* open source on GitHub */
+.repos-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin: clamp(64px, 8vw, 104px) 0 26px; }
+.repos-head h3 { margin: 0; font-size: clamp(26px, 3.2vw, 36px); line-height: 1.1; font-weight: 800; font-stretch: 110%; letter-spacing: -.01em; }
+.repos-head h3 span { color: var(--copper); }
+.repos-head p { margin: 0; max-width: 46ch; color: var(--text-2); }
+.repos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; list-style: none; margin: 0; padding: 0; }
+.repo { display: flex; flex-direction: column; padding: 20px 22px 18px; transition: translate .35s var(--ease), border-color .3s ease; }
+.motion .repo:hover { translate: 0 -4px; }
+.repo:hover { border-color: rgba(229, 142, 68, .35); }
+.repo-path { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; font-family: var(--mono); font-size: 12.5px; color: var(--text-3); min-width: 0; }
+.repo-path .icon { flex: none; width: 16px; height: 16px; fill: var(--text-2); }
+.repo-path span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.repo-path b { font-weight: 600; color: var(--text-2); }
+.repo-stat { display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; background: rgba(229, 142, 68, .06); border: 1px dashed rgba(229, 142, 68, .3); }
+.repo-stat strong { font-size: 24px; line-height: 1; font-weight: 800; font-stretch: 112%; color: var(--copper-hi); white-space: nowrap; }
+.repo-stat span { color: var(--text-2); font-size: 13.5px; line-height: 1.3; }
+.repo h4 { margin: 0 0 8px; font-size: 21px; line-height: 1.2; font-weight: 750; font-stretch: 106%; }
+.repo p { margin: 0; color: var(--text-2); font-size: 15px; }
+.repo-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 12.5px; color: var(--text-2); }
+.lang { display: inline-flex; align-items: center; gap: 7px; }
+.lang::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--lang, var(--copper)); box-shadow: 0 0 8px var(--lang, var(--copper)); }
+.repo-link { color: var(--copper-hi); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; }
+.repo-link .icon { width: 12px; height: 12px; fill: currentColor; transition: transform .3s var(--ease); }
+.repo-link::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; }
+.repo:hover .repo-link .icon { transform: translate(2px, -2px); }
+.repo .tags { padding-top: 14px; }
+
 /* selected work */
 .works { display: grid; gap: clamp(28px, 4vw, 44px); }
 .work {
@@ -609,6 +636,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
   .work.flip .work-text { padding-top: 8px; }
   .work-num, .work.flip .work-num { right: clamp(18px, 2.4vw, 30px); left: auto; top: auto; bottom: 10px; }
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .repos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tile, .tile:nth-child(4), .tile:nth-child(5) { grid-column: span 1; }
   .tile:nth-child(1) { grid-column: span 2; }
   .bg-top { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
@@ -665,6 +693,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
   .scope-body { grid-template-columns: 1fr; }
   .scope canvas { max-width: 280px; margin-inline: auto; }
   .bento { grid-template-columns: 1fr; }
+  .repos { grid-template-columns: 1fr; }
   .tile, .tile:nth-child(1) { grid-column: span 1; }
   .tile:nth-child(1) .tile-thumb { aspect-ratio: 16 / 10; }
   .bg-top, .bg-bottom { grid-template-columns: 1fr; }
@@ -1044,6 +1073,61 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
             <p>A fixed-wing RC aircraft designed and built by a mixed team of mechanical and electronic engineering students, from the aerodynamics to the airframe.</p>
             <ul class="tags"><li>Aerodynamics</li><li>Airframe design</li><li>Teamwork</li></ul>
           </div>
+        </li>
+      </ul>
+
+      <div class="repos-head">
+        <h3 data-reveal>Open source <span>on GitHub</span></h3>
+        <p data-reveal style="--d:.1s">Personal builds and hackathon work, each with its full source code.</p>
+      </div>
+      <ul class="repos">
+        <li class="repo card spot" data-reveal>
+          <p class="repo-path"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>pxn-ai/<b>ofdma-mesh-chat</b></span></p>
+          <p class="repo-stat"><strong>5 radios</strong><span>sharing one 2 MHz channel, all transmitting at once</span></p>
+          <h4>OFDMA Mesh Chat</h4>
+          <p>A complete stack, from radio waveform to user interface, for up to five ANTSDR E200 radios with no Wi-Fi, internet or access point. A GNU Radio module gives every station its own slice of the channel, a PySide6 messenger adds groups, files, voice notes and voice calls, and a Game Hub runs 3D Ludo and a real-time arena battle.</p>
+          <ul class="tags"><li>GNU Radio</li><li>OFDMA</li><li>PySide6</li><li>C++17</li><li>LDPC</li></ul>
+          <div class="repo-foot"><span class="lang" style="--lang:#3572A5">Python</span><a class="repo-link" href="https://github.com/pxn-ai/ofdma-mesh-chat" target="_blank" rel="noopener">View code<span class="visually-hidden"> for OFDMA Mesh Chat on GitHub</span><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+        </li>
+        <li class="repo card spot" data-reveal style="--d:0.08s">
+          <p class="repo-path"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>pxn-ai/<b>last-one-standing</b></span></p>
+          <p class="repo-stat"><strong>2 km</strong><span>procedurally generated island, built entirely in code</span></p>
+          <h4>Last One Standing</h4>
+          <p>A browser voxel battle royale: glide in, loot weapons and vehicles, and outlast a shrinking storm. Play solo against bots in the browser or host an online match on an authoritative 30 Hz WebSocket server. The textures, characters, weapons and every sound are generated in code.</p>
+          <ul class="tags"><li>Three.js</li><li>Rapier3D</li><li>WebSockets</li><li>Node.js</li><li>Vite</li></ul>
+          <div class="repo-foot"><span class="lang" style="--lang:#3178C6">TypeScript</span><a class="repo-link" href="https://github.com/pxn-ai/last-one-standing" target="_blank" rel="noopener">View code<span class="visually-hidden"> for Last One Standing on GitHub</span><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+        </li>
+        <li class="repo card spot" data-reveal style="--d:0.16s">
+          <p class="repo-path"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>pxn-ai/<b>Mechabot</b></span></p>
+          <p class="repo-stat"><strong>50 Hz</strong><span>compass heading lock with P-control</span></p>
+          <h4>4WD mecanum robot</h4>
+          <p>An omni-directional rover on an ESP32-S3 with four mecanum wheels and two L298N drivers. An HMC5983 compass keeps it driving straight and turns it to exact angles, and the board hosts its own Wi-Fi hotspot and web app with a 360° compass display and 8-way strafe controls.</p>
+          <ul class="tags"><li>ESP32-S3</li><li>Mecanum drive</li><li>HMC5983</li><li>PlatformIO</li><li>Web UI</li></ul>
+          <div class="repo-foot"><span class="lang" style="--lang:#A8B9CC">C</span><a class="repo-link" href="https://github.com/pxn-ai/Mechabot" target="_blank" rel="noopener">View code<span class="visually-hidden"> for 4WD mecanum robot on GitHub</span><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+        </li>
+        <li class="repo card spot" data-reveal>
+          <p class="repo-path"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>pxn-ai/<b>DeepSurv-Breast-Prognosis</b></span></p>
+          <p class="repo-stat"><strong>C-index 0.66</strong><span>on held-out patients, METABRIC data</span></p>
+          <h4>DeepSurv Breast Prognosis</h4>
+          <p>Team ByteRunners' entry for the BioFusion Hackathon 2026, where I led AI research and model architecture. It predicts breast cancer survival risk from about 1,900 patients' clinical and gene-expression data, comparing Random Survival Forests with a DeepSurv neural network and ranking the main risk drivers.</p>
+          <ul class="tags"><li>PyTorch</li><li>scikit-survival</li><li>Survival analysis</li><li>METABRIC</li></ul>
+          <div class="repo-foot"><span class="lang" style="--lang:#3572A5">Python</span><a class="repo-link" href="https://github.com/pxn-ai/DeepSurv-Breast-Prognosis" target="_blank" rel="noopener">View code<span class="visually-hidden"> for DeepSurv Breast Prognosis on GitHub</span><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+        </li>
+        <li class="repo card spot" data-reveal style="--d:0.08s">
+          <p class="repo-path"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>pxn-ai/<b>Gallery_Server</b></span></p>
+          <p class="repo-stat"><strong>5 daemons</strong><span>for faces, places, captions, duplicates and clutter</span></p>
+          <h4>Gallery Server</h4>
+          <p>A self-hosted photo and video gallery for Raspberry Pi and Linux, inspired by Apple Photos and Immich. It has a zero-build frontend, installs as a phone app, pairs Live Photos, and runs background services for face recognition, location prediction, AI captions, duplicate detection and document clean-up.</p>
+          <ul class="tags"><li>Node.js</li><li>PWA</li><li>FFmpeg</li><li>Leaflet</li><li>Raspberry Pi</li></ul>
+          <div class="repo-foot"><span class="lang" style="--lang:#F1E05A">JavaScript</span><a class="repo-link" href="https://github.com/pxn-ai/Gallery_Server" target="_blank" rel="noopener">View code<span class="visually-hidden"> for Gallery Server on GitHub</span><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+        </li>
+        <li class="repo card spot" data-reveal style="--d:0.16s">
+          <p class="repo-path"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>pxn-ai/<b>pi-power-panel</b></span></p>
+          <p class="repo-stat"><strong>60 s</strong><span>rolling history for every metric</span></p>
+          <h4>Pi Power Panel</h4>
+          <p>A system dashboard for Raspberry Pi 5 that shows CPU, GPU, temperature, memory, disk, network speed and fan RPM with sparklines and colour-coded temperature warnings. Built as a full-stack TypeScript app that works on desktop, tablet and phone.</p>
+          <ul class="tags"><li>React 19</li><li>TanStack Start</li><li>Tailwind CSS</li><li>Recharts</li></ul>
+          <div class="repo-foot"><span class="lang" style="--lang:#3178C6">TypeScript</span><a class="repo-link" href="https://github.com/pxn-ai/pi-power-panel" target="_blank" rel="noopener">View code<span class="visually-hidden"> for Pi Power Panel on GitHub</span><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
         </li>
       </ul>
     </div>
