@@ -207,7 +207,7 @@ button { font: inherit; color: inherit; }
   letter-spacing: -.02em;
   white-space: nowrap;
 }
-.hero-name .word { display: inline-block; }
+.hero-name .word { display: inline-block; white-space: nowrap; }
 .hero-name .ch {
   display: inline-block;
   font-variation-settings: "wght" 780, "wdth" 104;
@@ -561,8 +561,15 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .copy-btn:hover { color: var(--text); border-color: var(--copper); }
 .contact-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 44px 0 0; padding: 0; list-style: none; }
 .contact .fine { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin: 88px 0 0; padding-top: 24px; border-top: 1px solid var(--line); color: var(--text-3); font-size: 14px; }
-.to-top { color: var(--text-2); text-decoration: none; font-family: var(--mono); font-size: 13px; }
-.to-top:hover { color: var(--copper-hi); }
+.contact .fine { align-items: center; }
+.to-top {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 20px; border-radius: 999px;
+  background: var(--copper); color: #1B1206; text-decoration: none; font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: .02em;
+  box-shadow: 0 8px 30px rgba(229, 142, 68, .28); transition: background .25s ease, box-shadow .25s ease, transform .25s var(--ease);
+}
+.to-top .arrow { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #1B1206; color: var(--copper-hi); font-size: 14px; line-height: 1; transition: transform .35s var(--ease); }
+.to-top:hover { background: var(--copper-hi); box-shadow: 0 10px 40px rgba(229, 142, 68, .45); transform: translateY(-2px); }
+.motion .to-top:hover .arrow { transform: translateY(-3px); }
 .toast {
   position: fixed; left: 50%; bottom: 28px; z-index: 150; translate: -50% 20px; opacity: 0; pointer-events: none;
   padding: 12px 18px; border-radius: 12px; background: var(--text); color: var(--bg); font-weight: 650; font-size: 15px;
@@ -641,7 +648,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
   .site-head { inset: 10px 0 auto 0; }
   .site-head .wrap { padding-inline: 12px; }
   .hero { padding-top: 108px; }
-  .hero-name { font-size: 15.4cqi; white-space: normal; line-height: .95; }
+  .hero-name { font-size: 14cqi; white-space: normal; line-height: .95; }
   .hero-name .word { display: block; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .viewer-body { padding: 14px; }
@@ -1150,7 +1157,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
       <li><a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/pasan-kaluarachchi-72525234a" target="_blank" rel="noopener"><span class="btn-inner"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</span></a></li>
       <li><a class="btn btn-ghost magnetic" href="https://github.com/pxn-ai" target="_blank" rel="noopener"><span class="btn-inner"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</span></a></li>
     </ul>
-    <p class="fine"><span>© 2026 Pasan Kaluarachchi. Board renders, devices and screenshots are from projects I worked on.</span><a class="to-top" href="#top">Back to top ↑</a></p>
+    <p class="fine"><span>© 2026 Pasan Kaluarachchi. Board renders, devices and screenshots are from projects I worked on.</span><a class="to-top" href="#top">Back to top <span class="arrow" aria-hidden="true">↑</span></a></p>
   </div>
 </footer>
 
