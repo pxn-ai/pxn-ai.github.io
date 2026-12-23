@@ -72,7 +72,7 @@ footer{margin-top:clamp(58px,8vw,130px);border-top:1px solid var(--line);backgro
 .search input{padding:0;width:240px;max-width:100%;border:0;outline:none;background:none;color:var(--ink)}
 .search input::placeholder{color:var(--soft)}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:32px 0 22px}
-.filters button{min-height:42px;padding:8px 17px;font-size:15px;font-weight:550}
+.filters button{min-height:42px;padding:8px 13px;font-size:15px;font-weight:550}
 .filters button:hover,#copy:hover{border-color:var(--blue)}
 .filters [aria-pressed=true]{color:var(--on);background:var(--button);border-color:transparent}
 .results{color:var(--soft);margin-block:18px}

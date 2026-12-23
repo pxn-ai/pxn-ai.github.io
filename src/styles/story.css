@@ -14,9 +14,9 @@
 .stage .art img{padding:0;border-radius:22px}
 .stage .art .diagram{inset:15% 21%}
 .endurance .stage .art{aspect-ratio:1.16;perspective:900px}
-.endurance .stage .art img{transform:rotateX(26deg) rotateZ(-8deg) translateY(-9%);filter:drop-shadow(0 24px 17px #100600b5)}
-.endurance .stage .art img.copper{transform:rotateX(35deg) rotateZ(-8deg) translateY(11%);filter:sepia(.65) saturate(2) brightness(.83) drop-shadow(0 12px 21px #d96c2340)}
-.chapters{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.endurance .stage .art img{transform:translateY(-9%) rotateX(26deg) rotateZ(-6deg) scale(.94);filter:drop-shadow(0 24px 17px #100600b5)}
+.endurance .stage .art img.copper{transform:translateY(7%) rotateX(34deg) rotateZ(-20deg) scale(.85);filter:sepia(.65) saturate(2) brightness(.83) drop-shadow(0 12px 21px #d96c2340)}
+.chapters{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .chapters a{padding:16px 0 6px;border-top:2px solid #ffffff38;color:#ced4de}
 .chapters span{font:13px var(--mono);opacity:.8;margin-right:12px}
 .chapters a[aria-current],.chapters a:hover{color:var(--blue);border-color:var(--blue)}

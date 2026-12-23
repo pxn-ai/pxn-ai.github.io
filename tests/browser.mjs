@@ -1,46 +1,105 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 
-const browser = await chromium.launch({ channel: 'chrome' });
-try {
-  for (const width of [390, 1280]) {
-    const page = await browser.newPage({ viewport: { width, height: 850 }, colorScheme:'dark', reducedMotion: 'reduce' });
-    const errors = [];
-    page.on('pageerror', error => errors.push(error.message));
-    page.on('response', response => {
-      if (response.status() >= 400) errors.push(response.url());
-    });
-    await page.goto('http://127.0.0.1:4010/');
-    await page.getByRole('heading', { name: /Pasan Kaluarachchi/i }).first().waitFor();
+const projects=JSON.parse(readFileSync('src/data/projects.json','utf8'));
+const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']});
+const base='http://127.0.0.1:4010';
+const errors=[];
+
+async function verify(page){
+  await page.evaluate(()=>document.fonts.ready);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),
+    'Horizontal overflow on '+page.url()+' at '+page.viewportSize().width);
+  assert.deepEqual(errors,[]);
+}
+async function shot(page,name){
+  await page.evaluate(()=>Promise.all([...document.images].filter(img=>img.getBoundingClientRect().top<innerHeight).map(img=>img.decode())));
+  await page.waitForTimeout(200);
+  console.log('VIEW'+name+' '+(await page.screenshot({type:'jpeg',quality:72})).toString('base64'));
+}
+try{
+  for(const width of [390,1280,320,768,1024]){
+    const page=await browser.newPage({viewport:{width,height:850},colorScheme:'dark',reducedMotion:'reduce'});
+    page.setDefaultTimeout(6500);
+    page.on('pageerror',e=>{console.log(e.message);errors.push(e.message)});
+    page.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
+    const click=async name=>page.getByRole('button',{name,exact:true}).click();
+    const load=async url=>{await page.goto(base+url);await verify(page)};
+    await load('/');
+    await page.getByRole('heading',{name:/Pasan Kaluarachchi/i}).waitFor();
     assert.ok(await page.locator('a[download]').count());
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    await page.evaluate(()=>document.fonts.ready);
-    console.log('VIEW'+width+' '+(await page.screenshot({type:'jpeg',quality:72})).toString('base64'));
-    await page.getByRole('button',{name:'Switch to light mode'}).click();
-    await page.waitForTimeout(330);
-    if(width===1280) console.log('VIEWlight '+(await page.screenshot({type:'jpeg',quality:70})).toString('base64'));
-    await page.goto('http://127.0.0.1:4010/projects/');
-    await page.waitForFunction(()=>[...document.images].slice(0,3).every(i=>i.complete));
+    if(width<=768){await click('Open menu');await page.keyboard.press('Escape');assert.equal(await page.locator('#nav').isVisible(),false)}
+    if(width===1280||width===390)await shot(page,'home'+width);
+    await click('Switch to light mode');
+    if(width===1280)await shot(page,'light');
+    await load('/projects/');
+    assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
     assert.equal(await page.locator('.collection a.card').count(),16);
     await page.locator('#search').fill('IMU');
     await page.waitForFunction(()=>location.search.includes('IMU'));
-    await page.locator('#search').clear();
-    await page.getByRole('button',{name:'Robotics',exact:true}).click();
+    await page.locator('#search').fill('no-such-tool');
+    await click('Clear filters');
+    await click('Robotics');
     assert.equal(await page.locator('.collection .card:visible').count(),3);
-    await page.getByRole('button',{name:'All',exact:true}).click();
-    if(width===1280) console.log('VIEWgrid '+(await page.screenshot({type:'jpeg',quality:65})).toString('base64'));
+    await click('All');
+    if(width===1280)await shot(page,'grid');
     await page.locator('.collection .endurance').click();
     await page.getByRole('heading',{level:1}).waitFor();
-    await page.evaluate(()=>document.fonts.ready);
-    if(width===1280) console.log('VIEWcase '+(await page.screenshot({type:'jpeg',quality:65})).toString('base64'));
+    if(width===1280)await shot(page,'case');
     await page.locator('.shot').first().click();
-    await page.getByRole('button',{name:'Next image'}).click();
+    await click('Next image');
     assert.match(await page.locator('#caption').innerText(),/RP2354B/);
     await page.keyboard.press('Escape');
-    assert.deepEqual(errors, []);
-    console.log('Home passed at', width);
+    await click('Switch to dark mode');
+    await load('/lab/');
+    await page.waitForSelector('astro-island:not([ssr])');
+    await click('Top');
+    await page.locator('.pin').first().click();
+    await page.locator('.parts p').getByText(/Switch the controller/).waitFor();
+    await click('Copper');
+    await page.getByText('Top copper',{exact:true}).waitFor();
+    await click('Bottom');
+    await verify(page);
+    if(width===1280||width===390)await shot(page,'board'+width);
+    if(width===1280||width===390){
+      await click('3D');
+      await page.locator('.model canvas').waitFor();
+      await click('Rotate right');
+      await page.locator('#layers').press('End');
+      await page.waitForFunction(()=>document.querySelector('#layers').value==='100');
+      if(width===1280)await shot(page,'model');
+      await click('Reset view');
+      await verify(page);
+    }
+    await page.getByText('Radio simulator',{exact:true}).click();
+    await click('64-QAM');
+    await page.locator('#snr').press('Home');
+    await page.getByText('0 dB',{exact:true}).waitFor();
+    await verify(page);
+    if(width===1280)await shot(page,'radio');
+    await page.getByText('Maze solver',{exact:true}).click();
+    await click('Step');
+    await page.locator('.key').getByText(/1 \/ /).waitFor();
+    await click('New maze');
+    await page.getByLabel('Show distances').check();
+    await page.locator('#speed').press('End');
+    await click('Run maze');
+    await page.getByText(/Goal reached/).waitFor();
+    await click('Reset');
+    await verify(page);
+    if(width===1280)await shot(page,'maze');
+    if(width===390||width===1280){
+      for(const p of projects){
+        await load('/projects/'+p.slug+'/');
+        assert.equal(await page.locator('h1').count(),1);
+        assert.equal(await page.locator('.shot').count(),p.images.length);
+      }
+      await load('/lab/#radio');
+      await page.getByRole('button',{name:'QPSK'}).waitFor();
+      await verify(page);
+    }
+    console.log('Passed at',width);
     await page.close();
   }
-} finally {
-  await browser.close();
-}
+}finally{await browser.close()}

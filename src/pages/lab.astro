@@ -1,0 +1,12 @@
+---
+import Shell from '../layouts/Shell.astro';
+import Lab from '../lab/Lab';
+import projects from '../data/projects.json';
+import '../styles/lab.css';
+---
+<Shell section="Lab" title="Interactive engineering lab | Pasan Kaluarachchi" description="Explore my Endurance PCB, simulate WaveLink modulation schemes and solve a micromouse maze.">
+  <div class="wrap lab">
+    <noscript>Enable JavaScript to run the experiments. <a href="/projects/">See all project details</a></noscript>
+    <Lab url={projects[0].altium!} client:load/>
+  </div>
+</Shell>
