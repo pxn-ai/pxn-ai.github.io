@@ -86,7 +86,6 @@ try{
       await page.locator('#layers').press('End');
       await page.waitForFunction(()=>document.querySelector('#layers').value==='100');
       if(width===1280)await shot(page,'model');
-      console.log('VIEWmodel'+width+' '+(await page.screenshot({type:'jpeg',quality:76})).toString('base64'));
       const expanded=await boardPixels(page);
       await click('Reset view');
       const reset=await boardPixels(page);

@@ -21,12 +21,6 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: node tests/routes.mjs
-      - name: Package static files for review
-        run: |
-          node scripts/sync.mjs
-          tar -czf /tmp/pages.tgz index.html lab projects mark.svg _astro .portfolio-bundles.json package-lock.json
-          sha256sum /tmp/pages.tgz
-          base64 -w 16384 /tmp/pages.tgz | sed 's/^/PAGES_OUTPUT /'
       - run: node tests/routes.mjs .
       - name: TypeScript diagnostics
         run: npx tsc --noEmit
