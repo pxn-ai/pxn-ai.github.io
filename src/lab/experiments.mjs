@@ -35,6 +35,7 @@ export function constellation(order,db,count=480){
 export function makeMaze(size,seed){
   const random=generator(seed);
   const start=size*(size-1),goal=Math.floor(size/2)*(size+1);
+  /** @type {number[][]} */
   const edges=Array.from({length:size*size},()=>[]);
   const neighbors=n=>[n-size,n+size,n%size?n-1:-1,(n+1)%size?n+1:-1]
     .filter(i=>i>=0&&i<size*size);

@@ -16,7 +16,7 @@ async function verify(page){
 async function shot(page,name){
   await page.evaluate(()=>Promise.all([...document.images].filter(img=>img.src && img.getClientRects().length>0 && img.getBoundingClientRect().top<innerHeight).map(img=>img.decode())));
   await page.waitForTimeout(200);
-  console.log('VIEW'+name+' '+(await page.screenshot({type:'jpeg',quality:72})).toString('base64'));
+  if(['board1280','radio','maze','model','case'].includes(name)) console.log('VIEW'+name+' '+(await page.screenshot({type:'jpeg',quality:72})).toString('base64'));
 }
 try{
   for(const width of [390,1280,320,768,1024]){

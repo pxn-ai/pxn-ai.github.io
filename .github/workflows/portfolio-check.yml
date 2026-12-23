@@ -21,6 +21,18 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: node tests/routes.mjs
+      - name: Assemble public Pages files for review
+        run: |
+          node scripts/sync.mjs
+          node tests/routes.mjs .
+          tar -czf /tmp/pages.tgz index.html lab projects mark.svg _astro .portfolio-bundles.json package-lock.json
+          sha256sum /tmp/pages.tgz
+          base64 -w 16384 /tmp/pages.tgz | sed 's/^/PAGES_OUTPUT /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-site
+          path: dist/
+          retention-days: 14
       - name: TypeScript diagnostics
         run: npx tsc --noEmit
       - name: Verify the portfolio on desktop and mobile
