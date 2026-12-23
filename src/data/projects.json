@@ -1,0 +1,568 @@
+[
+  {
+    "slug": "endurance",
+    "name": "Endurance 3.0 micromouse board",
+    "meta": "Team Endurance · 2026",
+    "summary": "A modular 6-layer controller board for a competition micromouse. I laid it out so that the sensitive analog sensing stays apart from the digital logic and from the high-current motor and suction-fan paths.",
+    "images": [
+      {
+        "src": "/assets/img/mm-top.webp",
+        "caption": "Top side · Raspberry Pi header, power switch, start, run and boot buttons, USB-C."
+      },
+      {
+        "src": "/assets/img/mm-bottom.webp",
+        "caption": "Bottom side · RP2354B, motor drivers, IMU, bulk capacitors and sensor connectors."
+      },
+      {
+        "src": "/assets/img/mm-copper.webp",
+        "caption": "Top copper layer, one of six, as routed in Altium Designer."
+      }
+    ],
+    "specs": [
+      [
+        "My part",
+        "Schematic, 6-layer layout and the IMU driver"
+      ],
+      [
+        "Controller",
+        "RP2354B (Pico-class) microcontroller with a Raspberry Pi"
+      ],
+      [
+        "Power and drive",
+        "TPS54331 buck converter, two DRV8874 motor drivers, 2S LiPo"
+      ],
+      [
+        "Sensing",
+        "ICM-42688-P IMU, ToF, IR and optical-flow sensors, on-board ADCs"
+      ],
+      [
+        "Firmware",
+        "IMU driver with anti-alias and low-pass filtering on a dual-core read loop"
+      ]
+    ],
+    "tags": [
+      "IMU",
+      "RP2354B",
+      "Altium Designer",
+      "ToF"
+    ],
+    "altium": "https://pasan-kaluarachchi.365.altium.com/designs/F513DB78-B083-45F8-8E48-C25825C4578D?variant=[No+Variations]&activeView=3D&location=[3,36,28.78,0.22,36,28.78,-48.02,0,1,0]&activeDocumentId=Endurance_Bot3.PcbDoc#design",
+    "highlight": "",
+    "title": "Endurance 3.0",
+    "categories": [
+      "Robotics",
+      "PCB design",
+      "Embedded"
+    ],
+    "teaser": "A six-layer controller for a maze-solving robot.",
+    "story": "Sensitive analogue sensors share this board with two motors and a suction fan. I separated their current paths in the layout and wrote the driver that filters motion readings."
+  },
+  {
+    "slug": "wavelink",
+    "name": "WaveLink CDMA radio network",
+    "meta": "Multi-station software-defined radio · 2026",
+    "summary": "A real-time, full-duplex network in which several stations share the 2.5 GHz band using direct-sequence CDMA. On top of the link I built a chat app with photo sharing, a turn-based UNO game and a real-time multiplayer racing game.",
+    "images": [
+      {
+        "src": "/assets/img/wavelink-uno.webp",
+        "caption": "A turn-based UNO game between stations, played over the air."
+      },
+      {
+        "src": "/assets/img/wavelink-race.webp",
+        "caption": "Slot Rush, a real-time multiplayer racing game running on the same link."
+      },
+      {
+        "src": "/assets/img/wavelink-inuse.webp",
+        "caption": "The racing game live on a laptop connected to the radio network."
+      }
+    ],
+    "specs": [
+      [
+        "Radios",
+        "ANTSDR E200 software-defined radios at 2.5 GHz"
+      ],
+      [
+        "Physical layer",
+        "DS-CDMA with 32-chip Walsh codes, BPSK, QPSK, 16-QAM or 64-QAM with LDPC coding at 31–375 kb/s"
+      ],
+      [
+        "Network",
+        "Frame relaying for stations that are out of direct range"
+      ],
+      [
+        "Monitoring",
+        "Live constellation and spectrum views inside the app"
+      ],
+      [
+        "Built with",
+        "GNU Radio, Python, C++"
+      ]
+    ],
+    "tags": [
+      "GNU Radio",
+      "DS-CDMA",
+      "ANTSDR",
+      "Python",
+      "C++"
+    ],
+    "highlight": "",
+    "title": "WaveLink",
+    "categories": [
+      "Radio systems",
+      "Software",
+      "Games"
+    ],
+    "teaser": "Chat, photos and multiplayer games over a shared radio channel.",
+    "story": "Each station uses a different spreading code. I built the chat and game experience on top of the link, where bandwidth is shared and a relay can bridge stations outside direct range."
+  },
+  {
+    "slug": "rpw",
+    "name": "Red Palm Weevil Detector",
+    "meta": "Team IoTrix · 2026",
+    "summary": "An IoT device that listens for red palm weevil activity through an acoustic sensor and classifies it on the device with a custom model trained in Edge Impulse Studio.",
+    "images": [
+      {
+        "src": "/assets/img/rpw-device.webp",
+        "caption": "The finished handheld detector with its acoustic sensor."
+      },
+      {
+        "src": "/assets/img/rpw-pcb.webp",
+        "caption": "The 2-layer board around the ESP32 module."
+      },
+      {
+        "src": "/assets/img/rpw-copper.webp",
+        "caption": "Copper on both layers in Altium Designer."
+      }
+    ],
+    "specs": [
+      [
+        "My part",
+        "PCB design, BOM and assembly files, the edge-AI model"
+      ],
+      [
+        "Board",
+        "Modular, low-cost 2-layer mixed-signal PCB around an ESP32-WROOM-32E"
+      ],
+      [
+        "Design care",
+        "Analog front-end kept clear of RF noise and digital interference"
+      ],
+      [
+        "Manufacturing",
+        "Parts sourced on LCSC, assembled by JLCPCB, custom 3D models in CadQuery"
+      ],
+      [
+        "Enclosure",
+        "MCAD and ECAD designed together for a handheld, easy-to-use case"
+      ]
+    ],
+    "tags": [
+      "ESP32",
+      "Edge Impulse",
+      "Altium Designer"
+    ],
+    "highlight": "",
+    "title": "Weevil Detector",
+    "categories": [
+      "Edge AI",
+      "PCB design",
+      "Embedded"
+    ],
+    "teaser": "A handheld device that listens for weevils inside palm trees.",
+    "story": "An acoustic probe picks up vibrations in the trunk. I designed the PCB and trained the model that classifies those signals locally, so the detector can work in the field."
+  },
+  {
+    "slug": "phoenix",
+    "name": "Project Phoenix CubeSat",
+    "meta": "2026 · Onboard Computing subsystem, Dept. of ENTC, University of Moratuwa",
+    "summary": "I integrated the camera payload and built the live ground-station dashboard, with the camera feed, map tracking, altitude and RSSI/SNR, used during weather-balloon flight tests.",
+    "images": [
+      {
+        "src": "/assets/img/cubesat-map.webp",
+        "caption": "Ground-station dashboard with map tracking and signal status."
+      },
+      {
+        "src": "/assets/img/cubesat-camera.webp",
+        "caption": "The same dashboard with the live camera feed."
+      }
+    ],
+    "specs": [],
+    "tags": [
+      "Camera payload",
+      "Ground station",
+      "Telemetry"
+    ],
+    "highlight": "",
+    "title": "Project Phoenix",
+    "categories": [
+      "Embedded",
+      "Radio systems",
+      "Software"
+    ],
+    "teaser": "A camera payload and dashboard for balloon flight tests.",
+    "story": "I brought the camera feed, flight path, altitude and radio readings together in one ground-station view so the team could monitor the payload during a test flight."
+  },
+  {
+    "slug": "deepsurv",
+    "name": "DeepSurv Breast Prognosis",
+    "meta": "pxn-ai/DeepSurv-Breast-Prognosis",
+    "summary": "Team ByteRunners' entry for the BioFusion Hackathon 2026, where I led AI research and model architecture. It predicts breast cancer survival risk from about 1,900 patients' clinical and gene-expression data, comparing Random Survival Forests with a DeepSurv neural network and ranking the main risk drivers.",
+    "images": [],
+    "specs": [],
+    "tags": [
+      "PyTorch",
+      "scikit-survival",
+      "Survival analysis",
+      "METABRIC"
+    ],
+    "repo": "https://github.com/pxn-ai/DeepSurv-Breast-Prognosis",
+    "highlight": "C-index 0.66 on held-out patients, METABRIC data",
+    "title": "DeepSurv",
+    "categories": [
+      "AI research",
+      "Software"
+    ],
+    "teaser": "Comparing survival models on the METABRIC dataset.",
+    "story": "I led the model design and AI research for Team ByteRunners. We compared a neural survival model with random survival forests and evaluated how well the predictions ranked risk on held-out data."
+  },
+  {
+    "slug": "manipulator",
+    "name": "Autonomous mobile manipulator",
+    "meta": "2026 · Sri Lankan Robotics Challenge (SLRC) 2026",
+    "summary": "A wheeled autonomous robot with a 3D-printed robotic arm and gripper, built to navigate the competition arena and handle objects.",
+    "images": [
+      {
+        "src": "/assets/img/slrc-robot.webp",
+        "caption": "The robot and its 3D-printed arm outside the ENTC building."
+      },
+      {
+        "src": "/assets/img/slrc-arena.webp",
+        "caption": "On the competition arena."
+      }
+    ],
+    "specs": [],
+    "tags": [
+      "Robotics",
+      "Robotic arm",
+      "3D printing"
+    ],
+    "highlight": "",
+    "title": "Mobile manipulator",
+    "categories": [
+      "Robotics",
+      "Embedded"
+    ],
+    "teaser": "An autonomous rover with a 3D-printed gripper.",
+    "story": "The chassis must bring the arm close enough to reach an object. The arm and gripper then handle the pickup within the competition arena."
+  },
+  {
+    "slug": "esp32",
+    "name": "Custom ESP32-S3 development board",
+    "meta": "Personal project · 2026",
+    "summary": "A personal 6-layer development board around an ESP32-S3 with an STM32 co-processor, sensors, storage, USB Power Delivery and an 80-LED matrix.",
+    "images": [
+      {
+        "src": "/assets/img/esp32-top.webp",
+        "caption": "Top side with the ESP32-S3 module, 80-LED matrix, camera connector and USB-C."
+      },
+      {
+        "src": "/assets/img/esp32-bottom.webp",
+        "caption": "Underside of the board."
+      },
+      {
+        "src": "/assets/img/esp32-copper.webp",
+        "caption": "Top copper layer, one of six."
+      }
+    ],
+    "specs": [
+      [
+        "Processors",
+        "ESP32-S3 (N16R8) with an STM32 co-processor over I²C"
+      ],
+      [
+        "On board",
+        "Compass, 6-axis IMU, microSD, camera connector, 80-LED matrix"
+      ],
+      [
+        "Power",
+        "USB Power Delivery input and a buck converter"
+      ],
+      [
+        "Layout",
+        "Six layers, with high-speed, sensitive analog and high-power routing kept apart"
+      ]
+    ],
+    "tags": [
+      "STM32",
+      "USB PD",
+      "Altium Designer"
+    ],
+    "altium": "https://pasan-kaluarachchi.365.altium.com/designs/D20A5FCD-176D-45A5-B759-7F10B900DF5E?variant=[No+Variations]&activeView=3D&activeDocumentId=PCB1.PcbDoc&location=[3,96.32,59.73,0.59,107.04,49.24,35.14,-0.68,0.61,0.39]#design",
+    "highlight": "",
+    "title": "ESP32-S3 board",
+    "categories": [
+      "Embedded",
+      "PCB design"
+    ],
+    "teaser": "Two processors, a camera interface and an 80-LED matrix.",
+    "story": "I built this board to experiment with a camera, storage and motion sensors on one platform. A separate STM32 communicates with the main ESP32-S3 over I²C."
+  },
+  {
+    "slug": "audio",
+    "name": "Analog voice-over device",
+    "meta": "Team IoTrix · 2026",
+    "summary": "A fully analog unit that mixes a microphone with music from an AUX source, with mic activation, echo suppression and an LED level display. The 4-layer board keeps sensitive audio away from high-frequency digital and high-current paths so the sound stays clean.",
+    "images": [
+      {
+        "src": "/assets/img/audio-device.webp",
+        "caption": "The finished unit with speaker, level meter, power and mic-activation controls."
+      },
+      {
+        "src": "/assets/img/audio-top.webp",
+        "caption": "Component side of the 4-layer board."
+      },
+      {
+        "src": "/assets/img/audio-bottom.webp",
+        "caption": "Front side with the LED level display and controls."
+      },
+      {
+        "src": "/assets/img/audio-copper.webp",
+        "caption": "Top copper layer of the 4-layer board."
+      }
+    ],
+    "specs": [
+      [
+        "Board",
+        "4-layer mixed-signal PCB, modular and low-cost"
+      ],
+      [
+        "Signal chain",
+        "Mic and AUX inputs, echo suppression, speaker output, LED level display"
+      ],
+      [
+        "Tools",
+        "Altium Designer"
+      ]
+    ],
+    "tags": [
+      "Audio",
+      "Altium Designer",
+      "4-layer"
+    ],
+    "altium": "https://pasan-kaluarachchi.365.altium.com/designs/DFAB4D9D-A8EC-4A9B-954A-F288CC1042D8?activeDocumentId=PCB2.PcbDoc&variant=[No+Variations]&activeView=3D&location=[3,42.14,40.65,0.3,21.97,17.37,53.63,0.62,0.59,0.49]#design",
+    "highlight": "",
+    "title": "Voice-over device",
+    "categories": [
+      "PCB design",
+      "Analogue"
+    ],
+    "teaser": "An analogue mixer for speech and music.",
+    "story": "Quiet microphone inputs need isolation from the speaker and display currents. The four-layer layout separates those paths, while the front panel shows the output level."
+  },
+  {
+    "slug": "fridge",
+    "name": "Smart Fridge Add-on",
+    "meta": "2025–now · Team Smart Freaks, SPARK Challenge (46th place)",
+    "summary": "A battery-powered module that retrofits to any fridge door. A PIR sensor wakes a Raspberry Pi that recognises items with YOLO and reads expiry dates with OCR, and a companion app tracks inventory, sends expiry alerts and suggests recipes. In our survey, 72% of respondents rated the idea highly appealing.",
+    "images": [
+      {
+        "src": "/assets/img/fridge-ui.webp",
+        "caption": "Inventory dashboard with expiry dates read by OCR."
+      }
+    ],
+    "specs": [],
+    "tags": [
+      "Raspberry Pi",
+      "YOLO",
+      "OCR",
+      "Mobile app",
+      "Cloud sync"
+    ],
+    "highlight": "",
+    "title": "Smart Fridge",
+    "categories": [
+      "Edge AI",
+      "Embedded",
+      "Software"
+    ],
+    "teaser": "A camera add-on tracks groceries and expiry dates.",
+    "story": "Opening the door wakes the module. Computer vision identifies food and reads dates, then the companion app turns those observations into reminders."
+  },
+  {
+    "slug": "ofdma",
+    "name": "OFDMA Mesh Chat",
+    "meta": "pxn-ai/ofdma-mesh-chat",
+    "summary": "A complete stack, from radio waveform to user interface, for up to five ANTSDR E200 radios with no Wi-Fi, internet or access point. A GNU Radio module gives every station its own slice of the channel, a PySide6 messenger adds groups, files, voice notes and voice calls, and a Game Hub runs 3D Ludo and a real-time arena battle.",
+    "images": [],
+    "specs": [],
+    "tags": [
+      "GNU Radio",
+      "OFDMA",
+      "PySide6",
+      "C++17",
+      "LDPC"
+    ],
+    "repo": "https://github.com/pxn-ai/ofdma-mesh-chat",
+    "highlight": "5 radios sharing one 2 MHz channel, all transmitting at once",
+    "title": "OFDMA Mesh Chat",
+    "categories": [
+      "Radio systems",
+      "Software",
+      "Games"
+    ],
+    "teaser": "Five radios share one 2 MHz channel.",
+    "story": "Each station gets its own set of subcarriers. The network supports chat, voice and games without a Wi-Fi router."
+  },
+  {
+    "slug": "last-one-standing",
+    "name": "Last One Standing",
+    "meta": "pxn-ai/last-one-standing",
+    "summary": "Players glide in, loot weapons and vehicles, and outlast a shrinking storm. Play solo against bots in the browser or host an online match on an authoritative 30 Hz WebSocket server. The textures, characters, weapons and every sound are generated in code.",
+    "images": [],
+    "specs": [],
+    "tags": [
+      "Three.js",
+      "Rapier3D",
+      "WebSockets",
+      "Node.js",
+      "Vite"
+    ],
+    "repo": "https://github.com/pxn-ai/last-one-standing",
+    "highlight": "2 km procedurally generated island, built entirely in code",
+    "title": "Last One Standing",
+    "categories": [
+      "Games",
+      "Software"
+    ],
+    "teaser": "A browser battle royale on a procedurally built island.",
+    "story": "A procedural world keeps the island independent of downloaded art. In multiplayer, the server advances the shared simulation at 30 updates per second."
+  },
+  {
+    "slug": "mechabot",
+    "name": "4WD mecanum robot",
+    "meta": "pxn-ai/Mechabot",
+    "summary": "An omni-directional rover on an ESP32-S3 with four mecanum wheels and two L298N drivers. An HMC5983 compass keeps it driving straight and turns it to exact angles, and the board hosts its own Wi-Fi hotspot and web app with a 360° compass display and 8-way strafe controls.",
+    "images": [],
+    "specs": [],
+    "tags": [
+      "ESP32-S3",
+      "Mecanum drive",
+      "HMC5983",
+      "PlatformIO",
+      "Web UI"
+    ],
+    "repo": "https://github.com/pxn-ai/Mechabot",
+    "highlight": "50 Hz compass heading lock with P-control",
+    "title": "Mecanum rover",
+    "categories": [
+      "Robotics",
+      "Embedded",
+      "Software"
+    ],
+    "teaser": "A rover that can move sideways and hold a heading.",
+    "story": "Four mecanum wheels allow sideways motion. A compass feedback loop corrects drift while the robot moves."
+  },
+  {
+    "slug": "classroom",
+    "name": "Smart classroom power management",
+    "meta": "2025 · ENTC Batch 24, Group 10",
+    "summary": "A Raspberry Pi 4 counts people entering and leaving a room with YOLOv8n and ByteTrack, then switches lights and fans by occupancy. Ultrasonic sensors wake the camera only when someone approaches the door.",
+    "images": [
+      {
+        "src": "/assets/img/classroom-prototype.webp",
+        "caption": "Prototype with the camera, ultrasonic sensors, LCD and LED matrix."
+      }
+    ],
+    "specs": [],
+    "tags": [
+      "Raspberry Pi 4",
+      "YOLOv8",
+      "ByteTrack",
+      "OpenCV"
+    ],
+    "highlight": "",
+    "title": "Smart classroom",
+    "categories": [
+      "Edge AI",
+      "Embedded"
+    ],
+    "teaser": "Occupancy-based control for lights and fans.",
+    "story": "The camera wakes only when the doorway sensor detects motion. Tracking individual crossings lets the system maintain an occupancy count."
+  },
+  {
+    "slug": "aircraft",
+    "name": "RC aircraft",
+    "meta": "2025 · Team Mavericks",
+    "summary": "A fixed-wing RC aircraft designed and built by a mixed team of mechanical and electronic engineering students, from the aerodynamics to the airframe.",
+    "images": [
+      {
+        "src": "/assets/img/rc-plane.webp",
+        "caption": "The finished fixed-wing aircraft."
+      },
+      {
+        "src": "/assets/img/rc-team.webp",
+        "caption": "Team Mavericks during the build."
+      }
+    ],
+    "specs": [],
+    "tags": [
+      "Aerodynamics",
+      "Airframe design",
+      "Teamwork"
+    ],
+    "highlight": "",
+    "title": "RC aircraft",
+    "categories": [
+      "Aerospace"
+    ],
+    "teaser": "A fixed-wing aircraft built with Team Mavericks.",
+    "story": "The team worked across mechanical and electronic engineering, from selecting an aerodynamic form to building the airframe."
+  },
+  {
+    "slug": "gallery",
+    "name": "Gallery Server",
+    "meta": "pxn-ai/Gallery_Server",
+    "summary": "A self-hosted photo and video gallery for Raspberry Pi and Linux, inspired by Apple Photos and Immich. It has a zero-build frontend, installs as a phone app, pairs Live Photos, and runs background services for face recognition, location prediction, AI captions, duplicate detection and document clean-up.",
+    "images": [],
+    "specs": [],
+    "tags": [
+      "Node.js",
+      "PWA",
+      "FFmpeg",
+      "Leaflet",
+      "Raspberry Pi"
+    ],
+    "repo": "https://github.com/pxn-ai/Gallery_Server",
+    "highlight": "5 daemons for faces, places, captions, duplicates and clutter",
+    "title": "Gallery Server",
+    "categories": [
+      "Software",
+      "Edge AI"
+    ],
+    "teaser": "A self-hosted gallery for Raspberry Pi and Linux.",
+    "story": "The gallery handles photos and video while background services index faces, locations, text and duplicate files."
+  },
+  {
+    "slug": "power-panel",
+    "name": "Pi Power Panel",
+    "meta": "pxn-ai/pi-power-panel",
+    "summary": "A live system dashboard for Raspberry Pi 5 that reads the real hardware and shows CPU, GPU, temperature, memory, disk, network speed and fan RPM with sparklines and colour-coded temperature warnings. Built as a full-stack TypeScript app that works on desktop, tablet and phone.",
+    "images": [],
+    "specs": [],
+    "tags": [
+      "React 19",
+      "TanStack Start",
+      "Tailwind CSS",
+      "Recharts"
+    ],
+    "repo": "https://github.com/pxn-ai/pi-power-panel",
+    "highlight": "60 s rolling history for every metric",
+    "title": "Pi Power Panel",
+    "categories": [
+      "Software",
+      "Embedded"
+    ],
+    "teaser": "Live Raspberry Pi hardware readings in a web dashboard.",
+    "story": "Each metric has a rolling history, making it easier to spot changes in temperature, fan speed and utilisation together."
+  }
+]

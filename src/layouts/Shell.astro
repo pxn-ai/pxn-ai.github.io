@@ -1,0 +1,99 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import person from '../data/person.json';
+const {title, description, section=''}=Astro.props;
+const url = new URL(Astro.url.pathname,Astro.site);
+const cv='/assets/Pasan_Kaluarachchi_CV.pdf';
+const links=[['Projects','/projects/'],['Lab','/lab/'],['About','/#about'],['Achievements','/#achievements'],['Contact','#contact']];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content={description}/>
+  <title>{title}</title>
+  <meta name="theme-color" content="#070e1c"/>
+  <link rel="canonical" href={url}/>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml"/>
+  <link rel="preload" href="/assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content={title}/>
+  <meta property="og:url" content={url}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:image" content={new URL('/assets/img/og-card.jpg',Astro.site)}/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <script type="application/ld+json" set:html={JSON.stringify(person)}/>
+  <script is:inline>
+    const root=document.documentElement;
+    const preference=matchMedia('(prefers-color-scheme: light)');
+    let explicit;
+    try{ explicit=localStorage.getItem('pk-theme') }catch{}
+    function setTheme(){
+      const light=explicit?explicit==='light':preference.matches;
+      root.dataset.theme=light?'light':'dark';
+      document.querySelector('meta[name="theme-color"]').content=light?'#f8fafd':'#070e1c';
+      document.getElementById('theme')?.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');
+    }
+    setTheme();
+    preference.addEventListener('change',setTheme);
+    root.classList.add('js');
+  </script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap headrow">
+      <a class="brand" href="/" aria-label="Pasan Kaluarachchi home"><img src="/mark.svg" alt="" width="55" height="38"/></a>
+      <nav id="nav" aria-label="Main">{links.map(([name,link])=><a href={link} aria-current={section===name?'page':undefined}>{name}</a>)}</nav>
+      <button class="circle" id="theme" aria-label="Switch colour theme"><Icon name="sun"/><Icon name="moon"/></button>
+      <a class="cv" href={cv} download aria-label="Download CV">CV <Icon name="download"/></a>
+      <button class="circle" id="menu" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><Icon name="menu"/><Icon name="close"/></button>
+    </div>
+  </header>
+  <main id="main"><slot/></main>
+  <footer id="contact">
+    <div class="wrap">
+      <div class="contact-row">
+        <div><span class="label">Contact</span><h2>Get in touch</h2>
+        <div class="row email"><a href={person.email}>{person.email.slice(7)}</a><button id="copy" aria-live="polite">Copy</button></div></div>
+        <div class="links">
+          <a href={person.sameAs[0]}>GitHub <Icon name="up"/></a><a href={person.sameAs[1]}>LinkedIn <Icon name="up"/></a>
+          <a href={cv} target="_blank" rel="noopener">View CV <Icon name="up"/></a><a href={cv} download>Download CV <Icon name="download"/></a>
+          <a href="tel:+94712764873">+94 71 276 4873</a>
+        </div>
+      </div>
+      <div class="spread fine"><span>© {new Date().getFullYear()} Pasan Kaluarachchi</span><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+  <script is:inline>
+    setTheme();
+    document.getElementById('theme').onclick=()=>{
+      explicit=root.dataset.theme==='light'?'dark':'light';
+      try{localStorage.setItem('pk-theme',explicit)}catch{}
+      setTheme();
+    };
+    const menu=document.getElementById('menu'), nav=document.getElementById('nav');
+    function toggleMenu(open){
+      menu.setAttribute('aria-expanded',String(open));
+      menu.setAttribute('aria-label',open?'Close menu':'Open menu');
+      nav.classList.toggle('open',open);
+      if(open)nav.querySelector('a').focus();
+    }
+    menu.onclick=()=>toggleMenu(!nav.classList.contains('open'));
+    document.addEventListener('click',e=>{if(!menu.contains(e.target))toggleMenu(false)});
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape' && nav.classList.contains('open')){toggleMenu(false);menu.focus()}
+    });
+    document.addEventListener('focusin',e=>{if(!e.target.closest('.mast'))toggleMenu(false)});
+    const copy=document.getElementById('copy');
+    copy.onclick=async()=>{
+      const email=copy.previousElementSibling;
+      try{await navigator.clipboard.writeText(email.textContent);copy.textContent='Copied'}
+      catch{const range=document.createRange();range.selectNodeContents(email);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);copy.textContent='Selected'}
+      setTimeout(()=>copy.textContent='Copy',2400);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import Card from '../../components/Card.astro';
+import Icon from '../../components/Icon.astro';
+import projects from '../../data/projects.json';
+const groups = ['All',...new Set(projects.flatMap(p=>p.categories))];
+---
+<Shell title="Projects | Pasan Kaluarachchi" section="Projects" description="Explore my hardware, robotics, radio, AI and software projects, including source code, board layouts and experiments.">
+  <section class="wrap listing">
+    <div class="spread"><h1>Projects</h1>
+      <label class="search"><Icon name="search"/><input id="search" type="search" placeholder="Search projects or tools" aria-label="Search projects or tools"/></label>
+    </div>
+    <div class="filters" role="group" aria-label="Filter by discipline">{groups.map(g=><button aria-pressed={g==='All'?'true':'false'}>{g}</button>)}</div>
+    <p class="results" role="status">{projects.length} projects</p>
+    <div class="grid collection">{projects.map(p=><Card p={p}/>)}</div>
+    <div id="empty" hidden><h2>No matches</h2><button class="btn" id="reset">Clear filters</button></div>
+  </section>
+  <script>
+    const input=document.querySelector<HTMLInputElement>('#search')!;
+    const filters=[...document.querySelectorAll<HTMLButtonElement>('.filters button')];
+    const cards=[...document.querySelectorAll<HTMLElement>('.collection .card')];
+    function update(category:string,push:boolean){
+      const query=input.value.trim().toLowerCase().split(/\s+/);
+      filters.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===category)));
+      let count=0;
+      for(const c of cards){
+        c.hidden=!(category==='All'||c.dataset.groups!.split('|').includes(category))||!query.every(q=>c.dataset.index!.includes(q));
+        if(!c.hidden)count++;
+      }
+      document.querySelector('.results')!.textContent=count+' '+(count===1?'project':'projects');
+      document.getElementById('empty')!.hidden=count>0;
+      const url=new URL(location.href);
+      if(category==='All')url.searchParams.delete('field');else url.searchParams.set('field',category);
+      if(input.value)url.searchParams.set('q',input.value);else url.searchParams.delete('q');
+      if(location.href!==url.href)history[push?'pushState':'replaceState'](null,'',url);
+    }
+    function restore(){
+      const params=new URLSearchParams(location.search);
+      input.value=params.get('q')||'';
+      update(filters.find(b=>b.textContent===params.get('field'))?.textContent||'All',false);
+    }
+    filters.forEach(b=>b.onclick=()=>update(b.textContent!,true));
+    input.oninput=()=>update(filters.find(b=>b.getAttribute('aria-pressed')==='true')!.textContent!,false);
+    document.getElementById('reset')!.onclick=()=>{input.value='';update('All',true);input.focus()};
+    window.addEventListener('popstate',restore);
+    restore();
+  </script>
+</Shell>

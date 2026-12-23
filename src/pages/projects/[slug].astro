@@ -1,0 +1,107 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import Icon from '../../components/Icon.astro';
+import Art from '../../components/Art.astro';
+import projects from '../../data/projects.json';
+import '../../styles/story.css';
+
+export function getStaticPaths(){
+  return projects.map((p,index)=>({params:{slug:p.slug},props:{p,index}}));
+}
+const {p,index}=Astro.props;
+const prev=projects[(index+projects.length-1)%projects.length],next=projects[(index+1)%projects.length];
+const link='/projects/'+p.slug+'/';
+const linkToLab=p.slug==='endurance'?'board':p.slug==='wavelink'?'radio':'';
+const number=String(index+1).padStart(2,'0');
+---
+<Shell title={p.name+' | Pasan Kaluarachchi'} description={p.teaser} section="Projects">
+  <section class:list={['showcase',p.slug,{feature:index<3}]}>
+    <div class="wrap">
+      <a class="return" href="/projects/"><Icon name="back"/> All projects</a>
+      <div class="stage">
+        <div>
+          <span class="label">{number} / {projects.length} &nbsp; · &nbsp; {p.categories[0]}</span>
+          <h1>{p.slug==='endurance'?<>Endurance <i>3.0</i></>:p.title}</h1>
+          <p class="lede">{p.teaser}</p>
+          <div class="row">
+            {linkToLab&&<a class="btn" href={'/lab/#'+linkToLab}><Icon name="lab"/>{linkToLab==='board'?'Inspect the board':'Try the simulator'}</a>}
+            {p.repo&&<a class="btn" href={p.repo}>View source <Icon name="up"/></a>}
+            {p.altium&&<a class="btn second" href={p.altium} target="_blank" rel="noopener">Altium 365 <Icon name="up"/></a>}
+            {!p.repo&&!p.altium&&!linkToLab&&<a class="btn" href="#gallery">View gallery <Icon name="expand"/></a>}
+          </div>
+        </div>
+        <div class="art" aria-hidden="true">
+          {p.slug==='endurance'&&<img class="copper" src="/assets/img/mm-copper.webp" alt=""/>}
+          <Art p={p} large/>
+        </div>
+      </div>
+      {index<3&&<div class="chapters">{projects.slice(0,3).map((other,i)=>
+        <a aria-current={other.slug===p.slug?'page':undefined} href={'/projects/'+other.slug+'/'}><span>0{i+1}</span> {other.title}</a>
+      )}</div>}
+    </div>
+  </section>
+  <div class="wrap story">
+    <article>
+      <span class="label">{p.meta}</span>
+      <h2>{p.name}</h2>
+      <p>{p.summary}</p><p>{p.story}</p>
+      <div class="row tags">{p.tags.map(tag=><a href={'/projects/?q='+encodeURIComponent(tag)}>{tag}</a>)}</div>
+    </article>
+    <aside>
+      {p.specs.length>0?<dl>{p.specs.map(([k,v])=><div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>:
+       p.repo?<div class="fact"><span class="label">In the project</span><h3>{p.highlight}</h3><a class="accent" href={p.repo}>Open on GitHub <Icon name="up"/></a></div>:
+       <a class="still" href="#gallery"><img src={p.images.at(-1)?.src} alt={p.images.at(-1)?.caption} loading="lazy"/><span>See gallery <Icon name="expand"/></span></a>}
+      {p.slug==='endurance'&&<a class="accent maze-link" href="/lab/#maze">Run a simulated maze <Icon name="up"/></a>}
+    </aside>
+  </div>
+  {p.images.length>0&&
+    <section class="wrap gallery" id="gallery">
+      <h2>Project gallery</h2>
+      <div class="shots">
+        {p.images.map((image,i)=><a href={image.src} class="shot" aria-label={'Enlarge image '+(i+1)}><img src={image.src} loading="lazy" alt={image.caption}/><span>{image.caption}<Icon name="expand"/></span></a>)}
+      </div>
+      <dialog aria-label="Project gallery">
+        <div class="spread"><span id="position"></span><button class="circle" id="dismiss" aria-label="Close image"><Icon name="close"/></button></div>
+        <img class="large-shot" alt=""/>
+        <div class="spread">
+          {p.images.length>1&&<button class="circle" data-advance="-1" aria-label="Previous image"><Icon name="back"/></button>}
+          <p id="caption" aria-live="polite"></p>
+          {p.images.length>1&&<button class="circle" data-advance="1" aria-label="Next image"><Icon name="right"/></button>}
+        </div>
+      </dialog>
+    </section>}
+  <div class="wrap spread pagination">
+    <a href={'/projects/'+prev.slug+'/'} rel="prev"><Icon name="back"/> {prev.title}</a>
+    <button id="share" data-url={new URL(link,Astro.site)} aria-live="polite">Copy link</button>
+    <a href={'/projects/'+next.slug+'/'} rel="next">{next.title} <Icon name="right"/></a>
+  </div>
+  <script>
+    const share=document.querySelector<HTMLButtonElement>('#share')!;
+    share.onclick=async()=>{
+      try{await navigator.clipboard.writeText(share.dataset.url!);share.textContent='Copied';setTimeout(()=>share.textContent='Copy link',2000)}
+      catch{window.prompt('Copy project link',share.dataset.url)}
+    };
+    const dialog=document.querySelector('dialog');
+    if(dialog&&dialog.showModal){
+      const shots=[...document.querySelectorAll<HTMLAnchorElement>('.shot')];
+      const img=dialog.querySelector('img')!;
+      let current=0;
+      function show(n:number){
+        current=(n+shots.length)%shots.length;
+        const shot=shots[current];
+        img.src=shot.href;
+        img.alt=shot.querySelector('img')!.alt;
+        document.getElementById('caption')!.textContent=img.alt;
+        document.getElementById('position')!.textContent=(current+1)+' / '+shots.length;
+      }
+      shots.forEach((a,n)=>a.onclick=e=>{e.preventDefault();show(n);dialog.showModal()});
+      document.getElementById('dismiss')!.onclick=()=>dialog.close();
+      for(const btn of dialog.querySelectorAll<HTMLButtonElement>('[data-advance]'))btn.onclick=()=>show(current+Number(btn.dataset.advance));
+      dialog.onkeydown=e=>{if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1)};
+      dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+      let start=0;
+      img.ontouchstart=e=>{start=e.touches[0].clientX};
+      img.ontouchend=e=>{const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>45)show(current-Math.sign(dx))};
+    }
+  </script>
+</Shell>

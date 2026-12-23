@@ -1,0 +1,17 @@
+---
+import Wave from './Wave.astro';
+import type data from '../data/projects.json';
+interface Props { p: typeof data[number]; large?: boolean }
+const {p,large}=Astro.props;
+const pic=p.images[p.slug==='endurance'?1:0];
+const shapes:Record<string,string>={
+  deepsurv:'M20 12V88H150 M20 18H49V30H76V43H90V66H128V75H147 M20 18H35V37H56V53H77V69H93V78H125V85H145',
+  mechabot:'M52 22H119V82H52Z M40 14h12v23H40zM119 14h12v23H119zM40 67h12v23H40zM119 67h12v23H119zM85 73V33m-17 17 17-17 17 17',
+  gallery:'M37 19H137V81H37zM37 72 66 43 92 69 107 54 137 81 M111 35a7 7 0 110 .1',
+  'last-one-standing':'M85 5 142 34 85 63 28 34Z M28 34V67L85 96 142 67V34 M85 63V96 M56 20 114 48V80 M114 20 56 48V80',
+  'power-panel':'M10 55H42L56 21 75 79 94 33 105 55H160M10 90H160',
+};
+---
+{p.slug==='wavelink'||p.slug==='ofdma'?<Wave id={'wave-'+p.slug}/> : pic?
+  <img src={pic.src} alt="" loading={large?'eager':'lazy'} decoding="async"/> :
+  <svg class="diagram" aria-hidden="true" viewBox="0 0 170 105"><path d={shapes[p.slug]} fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>}

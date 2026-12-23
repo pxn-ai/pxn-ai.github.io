@@ -1,0 +1,55 @@
+---
+import Shell from '../layouts/Shell.astro';
+import Portrait from '../components/Portrait.astro';
+import Icon from '../components/Icon.astro';
+import Card from '../components/Card.astro';
+import projects from '../data/projects.json';
+import background from '../data/background.json';
+import '../styles/home.css';
+---
+<Shell title="Pasan Kaluarachchi | Electronics, robotics and edge AI" description="Electronic and Telecommunication Engineering undergraduate at the University of Moratuwa. Explore my circuit boards, radio networks, robots and interactive experiments.">
+  <script is:inline>
+    const previous = {work:'#featured',more:'/projects/',background:'#about',endurance:'/projects/endurance/',wavelink:'/projects/wavelink/',rpw:'/projects/rpw/',audio:'/projects/audio/',esp32:'/projects/esp32/'};
+    const anchor=location.hash.slice(1);
+    if(Object.hasOwn(previous,anchor))location.replace(previous[anchor]);
+  </script>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="university"><i></i>University of Moratuwa</p>
+        <h1>Pasan <span>Kaluarachchi</span></h1>
+        <p class="intro">I build robots, radios and intelligent devices, from circuit board to software.</p>
+        <div class="row actions">
+          <a class="btn" href="/projects/">Explore projects <Icon name="right"/></a>
+          <a class="btn second" href="/lab/"><Icon name="lab"/> Try the lab</a>
+        </div>
+      </div>
+      <Portrait/>
+    </section>
+    <section id="featured">
+      <div class="spread"><h2>Featured projects</h2><a class="accent" href="/projects/">View all <Icon name="up"/></a></div>
+      <div class="grid featured-grid">{projects.slice(0,3).map(p=><Card p={p} featured/>)}</div>
+    </section>
+    <section id="about" class="part split">
+      <div><span class="label">About me</span><h2>From schematic <br/>to software</h2>
+      <p class="copy">I’m studying Electronic and Telecommunication Engineering at the University of Moratuwa in Sri Lanka. I design mixed-signal boards, write firmware and build the software people use to interact with my hardware.</p>
+      <p class="copy">I’m exploring ROS 2, computer vision and what it takes to run a neural network directly on a Raspberry Pi 5.</p>
+      <a class="accent" href="/lab/">Explore the interactive lab <Icon name="up"/></a></div>
+      <div><h3>Education</h3>
+        {background.education.map(([when,where,body])=><article class="school"><time>{when}</time><div><h4>{where}</h4><p>{body}</p></div></article>)}
+      </div>
+    </section>
+    <section id="achievements" class="part split">
+      <div><span class="label">Beyond the lab</span><h2>Achievements <br/>&amp; experience</h2></div>
+      <div>{background.honours.map(({title,entries},i)=>
+        <details open={i===0}><summary>{title}<Icon name="plus"/></summary>
+          <ul>{entries.map(([topic,detail])=><li><strong>{topic}</strong>{detail&&<p>{detail}</p>}</li>)}</ul>
+        </details>)}
+      </div>
+    </section>
+    <section id="toolbox" class="part"><span class="label">Tools and skills</span><h2>My toolbox</h2>
+      <div class="grid tools">{background.tools.map(t=><article><h3>{t.title}</h3>
+        <p>{t.items.join(' · ')}</p></article>)}</div>
+    </section>
+  </div>
+</Shell>

@@ -1,0 +1,25 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Pasan Kaluarachchi",
+  "jobTitle": "Electronic and Telecommunication Engineering undergraduate",
+  "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "University of Moratuwa"
+  },
+  "email": "mailto:pasanrkaluarachchi95@icloud.com",
+  "url": "https://pxn-ai.github.io/",
+  "sameAs": [
+    "https://github.com/pxn-ai",
+    "https://www.linkedin.com/in/pasan-kaluarachchi-72525234a"
+  ],
+  "knowsAbout": [
+    "PCB design",
+    "Altium Designer",
+    "Embedded systems",
+    "Software-defined radio",
+    "GNU Radio",
+    "Robotics",
+    "Edge AI"
+  ]
+}

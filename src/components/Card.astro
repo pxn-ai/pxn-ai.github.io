@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+import Art from './Art.astro';
+import type data from '../data/projects.json';
+interface Props { p: typeof data[number]; featured?: boolean }
+const {p,featured}=Astro.props;
+---
+<a class:list={['card',p.slug,{featured,photo:!featured&&p.images.length>0&&!['endurance','wavelink','esp32'].includes(p.slug)}]} href={'/projects/'+p.slug+'/'}
+   data-groups={p.categories.join('|')} data-index={[p.name,p.title,p.meta,p.teaser,p.summary,...p.tags,...p.categories].join(' ').toLowerCase()}>
+  <div class="art"><Art p={p} large={featured}/></div>
+  <div class="card-label"><h3>{p.title}</h3><p>{p.categories[0]}</p></div>
+  <span class="card-go"><Icon name="up"/></span>
+</a>
