@@ -32,7 +32,11 @@ function Model(){
     return ()=>{active=false;model.current?.dispose();model.current=null};
   },[]);
   return <>
-    <div className="model" ref={host} role="img" aria-label="Rotatable six-layer board illustration">{status&&<span role="status">{status}</span>}</div>
+    <div className="model">
+      {/* Keep React's status text separate from the canvas owned by Three.js. */}
+      <div ref={host} style={{position:'absolute',inset:0}} role="img" aria-label="Rotatable six-layer board illustration"/>
+      {status&&<span role="status">{status}</span>}
+    </div>
     {!status&&<div className="tools3d">
       <div className="controlrow">
         <button aria-label="Rotate left" onClick={()=>model.current?.rotate(-Math.PI/6)}>↶</button>
