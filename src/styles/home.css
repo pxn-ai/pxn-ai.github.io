@@ -9,10 +9,10 @@ main:has(.hero){overflow:clip}
 .actions{margin-top:clamp(22px,2.4vw,38px);gap:16px}
 .actions .btn{font-size:clamp(16px,1.3vw,20px);min-height:clamp(50px,4vw,64px);padding-inline:clamp(23px,2.3vw,38px)}
 .actions .ic-lab{width:1.5em;height:1.5em}
-.portrait{position:absolute;inset:-4px -4% 0 48%;isolation:isolate;pointer-events:none}
+.portrait{position:absolute;inset:12px -4% 0 48%;isolation:isolate;pointer-events:none}
 .portrait:before{content:'';position:absolute;inset:-10% -12% -8% 1%;background:radial-gradient(ellipse closest-side at 55% 48%,#0c84b496,#0a61994c 51%,transparent)}
 .portrait .person{height:100%;width:86%;position:absolute;right:0;bottom:0;filter:drop-shadow(1px -1px 1.5px #92d6ffba);mask-image:linear-gradient(#000 71%,transparent 99%)}
-.portrait .float{position:absolute;left:-2%;top:43%;width:37%;height:auto;filter:drop-shadow(0 12px 14px #0006);animation:float 6s ease-in-out infinite}
+.portrait .float{position:absolute;left:-2%;top:43%;width:36%;height:auto;filter:drop-shadow(0 12px 14px #0006);animation:float 6s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-8px) rotate(-2deg)}}
 .orbit{position:absolute;left:3%;top:19%;width:78%;height:42%;border-radius:50%;transform:rotate(-14deg);border:1px solid #53b8ff6b}
 .orbit:before{content:'';position:absolute;top:3%;left:29%;width:8px;height:8px;background:#c9faff;border-radius:50%;box-shadow:0 0 5px 2px #6fe5ff,0 0 18px 5px #168cff}
@@ -24,9 +24,9 @@ main:has(.hero){overflow:clip}
 .featured-grid{margin-top:24px}
 .featured{min-height:0;aspect-ratio:2.08;align-items:center;container-type:inline-size;border:1px solid #6db8ef52;box-shadow:none}
 .featured.endurance{--shade:#106571;--base:#061a27;border-color:#52e7d385}
-.featured .art{inset:0 0 0 43%;mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.featured .art{inset:0 -3% 0 48%;mask-image:linear-gradient(90deg,transparent,#000 22%)}
 .featured .art img{padding:0}
-.featured.endurance img{width:104%;right:-3%;rotate:-9deg}
+.featured.endurance img{width:104%;right:-4%;rotate:-9deg}
 .featured.wavelink .art{inset:0 -17% 0 32%;rotate:-10deg}
 .featured.wavelink .wave{height:88%}
 .featured.rpw .art{inset:0 0 0 37%;mask-image:linear-gradient(90deg,transparent,#000 35%)}
@@ -73,9 +73,9 @@ details ul{padding:0 0 20px;list-style:none}details li+li{padding-top:9px}detail
   .actions{margin-top:19px}.actions .btn{min-height:46px;padding-inline:clamp(12px,4vw,22px);gap:8px}
   .featured-grid,.split{grid-template-columns:1fr;gap:16px}.split{gap:28px}
   #featured h2{font-size:clamp(21px,6.4vw,32px)}.featured{aspect-ratio:2.25;max-height:240px}
-  .featured-grid{margin-top:16px}.featured .art{inset:0 0 0 45%}
+  .featured-grid{margin-top:16px}.featured .art{inset:0 -2% 0 48%}
   .featured .card-label h3{font-size:clamp(21px,6.75cqw,34px)}
-  .tools article{padding:18px}.part h2 br{display:none}.part h2 br:after{content:' '}
+  .tools article{padding:18px}.part h2 br{display:none}
 }
 @media(max-width:365px){
   .actions .btn{padding-inline:11px;gap:4px;font-size:14px}.actions{gap:7px}.featured .card-label h3{font-size:19px}
