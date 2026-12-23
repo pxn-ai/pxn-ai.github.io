@@ -17,25 +17,32 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - run: npm install --no-fund --no-audit
+      - run: npm ci --no-fund --no-audit
       - run: npm test
       - run: npm run build
       - run: node tests/routes.mjs
-      - name: Assemble public Pages files for review
+      - name: Package static files for review
         run: |
           node scripts/sync.mjs
-          node tests/routes.mjs .
           tar -czf /tmp/pages.tgz index.html lab projects mark.svg _astro .portfolio-bundles.json package-lock.json
           sha256sum /tmp/pages.tgz
           base64 -w 16384 /tmp/pages.tgz | sed 's/^/PAGES_OUTPUT /'
+      - run: node tests/routes.mjs .
+      - name: TypeScript diagnostics
+        run: npx tsc --noEmit
+      - name: Verify the portfolio on desktop and mobile
+        run: |
+          python3 -m http.server 4010 --bind 127.0.0.1 --directory . &
+          node tests/browser.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-review
+          path: test-results/
+          retention-days: 14
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: portfolio-site
           path: dist/
           retention-days: 14
-      - name: TypeScript diagnostics
-        run: npx tsc --noEmit
-      - name: Verify the portfolio on desktop and mobile
-        run: |
-          python3 -m http.server 4010 --bind 127.0.0.1 --directory dist &
-          node tests/browser.mjs
+          if-no-files-found: error

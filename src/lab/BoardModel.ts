@@ -4,7 +4,8 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 // An explanatory model, in coordinates taken from the published top copper
 // artwork. Component envelopes and vertical spacing are illustrative.
 export function mountBoard(host:HTMLDivElement){
-  const renderer=new T.WebGLRenderer({alpha:true,antialias:true});
+  // This scene draws on demand. Retain its last frame while the controls are idle.
+  const renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));
   const scene=new T.Scene();
   const camera=new T.PerspectiveCamera(39,1,10,10000);
@@ -100,7 +101,7 @@ export function mountBoard(host:HTMLDivElement){
   }
   spread(0);
   return {
-    spread, reset:()=>{controls.reset();draw()},
+    spread, reset:()=>{group.rotation.y=0;controls.reset();draw()},
     rotate:(angle:number)=>{group.rotation.y+=angle;draw()},
     dispose(){
       disposed=true;resize.disconnect();controls.dispose();
