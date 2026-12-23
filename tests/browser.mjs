@@ -14,7 +14,7 @@ async function verify(page){
   assert.deepEqual(errors,[]);
 }
 async function shot(page,name){
-  await page.evaluate(()=>Promise.all([...document.images].filter(img=>img.getBoundingClientRect().top<innerHeight).map(img=>img.decode())));
+  await page.evaluate(()=>Promise.all([...document.images].filter(img=>img.src && img.getClientRects().length>0 && img.getBoundingClientRect().top<innerHeight).map(img=>img.decode())));
   await page.waitForTimeout(200);
   console.log('VIEW'+name+' '+(await page.screenshot({type:'jpeg',quality:72})).toString('base64'));
 }
