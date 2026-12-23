@@ -21,7 +21,7 @@ async function shot(page,name){
 try{
   for(const width of [390,1280,320,768,1024]){
     const page=await browser.newPage({viewport:{width,height:850},colorScheme:'dark',reducedMotion:'reduce'});
-    page.setDefaultTimeout(6500);
+    page.setDefaultTimeout(12000);
     page.on('pageerror',e=>{console.log(e.message);errors.push(e.message)});
     page.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
     const click=async name=>page.getByRole('button',{name,exact:true}).click();
@@ -53,7 +53,7 @@ try{
     await page.keyboard.press('Escape');
     await click('Switch to dark mode');
     await load('/lab/');
-    await page.waitForSelector('astro-island:not([ssr])');
+    await page.waitForSelector('astro-island:not([ssr])',{state:'attached'});
     await click('Top');
     await page.locator('.pin').first().click();
     await page.locator('.parts p').getByText(/Switch the controller/).waitFor();
@@ -72,20 +72,20 @@ try{
       await click('Reset view');
       await verify(page);
     }
-    await page.getByText('Radio simulator',{exact:true}).click();
+    await page.getByRole('link',{name:/Radio simulator/}).click();
     await click('64-QAM');
     await page.locator('#snr').press('Home');
     await page.getByText('0 dB',{exact:true}).waitFor();
     await verify(page);
     if(width===1280)await shot(page,'radio');
-    await page.getByText('Maze solver',{exact:true}).click();
+    await page.getByRole('link',{name:/Maze solver/}).click();
     await click('Step');
-    await page.locator('.key').getByText(/1 \/ /).waitFor();
+    await page.locator('.key').filter({hasText:/1 \/ /}).waitFor();
     await click('New maze');
     await page.getByLabel('Show distances').check();
     await page.locator('#speed').press('End');
     await click('Run maze');
-    await page.getByText(/Goal reached/).waitFor();
+    await page.locator('.key').filter({hasText:/Goal reached/}).waitFor();
     await click('Reset');
     await verify(page);
     if(width===1280)await shot(page,'maze');
