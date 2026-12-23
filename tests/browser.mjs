@@ -1,7 +1,7 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ channel: 'chrome' });
 try {
   for (const width of [390, 1280]) {
     const page = await browser.newPage({ viewport: { width, height: 850 }, reducedMotion: 'reduce' });

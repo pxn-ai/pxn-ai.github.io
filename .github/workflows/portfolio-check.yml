@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -17,10 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install browser testing tools
-        run: |
-          npm install --prefix tests --no-save playwright@1.56.1
-          tests/node_modules/.bin/playwright install --with-deps chromium
+      - run: npm install --no-fund --no-audit
       - name: Verify the portfolio on desktop and mobile
         run: |
           python3 -m http.server 4010 --bind 127.0.0.1 &
