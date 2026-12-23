@@ -18,7 +18,8 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-fund --no-audit
+      - run: npm run build
       - name: Verify the portfolio on desktop and mobile
         run: |
-          python3 -m http.server 4010 --bind 127.0.0.1 &
+          python3 -m http.server 4010 --bind 127.0.0.1 --directory dist &
           node tests/browser.mjs

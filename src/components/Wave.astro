@@ -1,0 +1,13 @@
+---
+const {id}=Astro.props;
+const curve=(offset:number)=>Array.from({length:121},(_,i)=>{
+  const x=i*5,t=i/120;
+  const amp=56+33*Math.cos(t*9+1.4);
+  const y=132+Math.sin(12*t+0.5)*amp*Math.cos(offset)+45*Math.sin(6*t+.7)*Math.sin(offset)+Math.sin(t*21)*9;
+  return (i?'L':'M')+x+' '+y.toFixed(1);
+}).join('');
+---
+<svg class="wave" viewBox="0 0 600 260" aria-hidden="true" preserveAspectRatio="none" fill="none">
+  <defs><linearGradient id={id}><stop stop-color="#1d83ff" stop-opacity="0"/><stop offset=".28" stop-color="#228dff"/><stop offset=".57" stop-color="#a9f7ff"/><stop offset=".78" stop-color="#179bff"/><stop offset="1" stop-color="#2875ff"/></linearGradient></defs>
+  <g stroke={'url(#'+id+')'}>{Array.from({length:22},(_,n)=><path d={curve(n*.096-.91)} stroke-width={n===9?2.7:1.2} opacity={.42+.5*Math.sin(n/22*Math.PI)}/>)}</g>
+</svg>

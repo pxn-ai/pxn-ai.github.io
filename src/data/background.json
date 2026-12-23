@@ -1,0 +1,150 @@
+{
+  "education": [
+    [
+      "2024–now",
+      "University of Moratuwa",
+      "BSc Engineering (Hons), Electronic & Telecommunication Engineering. SGPA 3.85 in semester 1 and 3.90 in semester 2, on the Dean’s List both times."
+    ],
+    [
+      "2023",
+      "D. S. Senanayake College, Colombo 07",
+      "GCE Advanced Level: Z-score 2.7417, ranked 50th in Sri Lanka, awarded the Mahapola Merit Scholarship."
+    ],
+    [
+      "2021",
+      "D. S. Senanayake College, Colombo 07",
+      "GCE Ordinary Level: 9 A’s."
+    ]
+  ],
+  "honours": [
+    {
+      "title": "Honours and competitions",
+      "entries": [
+        [
+          "Dean’s List, semesters 1 and 2",
+          "Faculty of Engineering, University of Moratuwa"
+        ],
+        [
+          "Gold Award, National Statistics Olympiad 2025",
+          ""
+        ],
+        [
+          "IEEE EMBS BioFusion Hackathon",
+          "Led Team ByteRunners on Kaggle, C-index 0.6641"
+        ],
+        [
+          "SPARK Challenge",
+          "46th place with the Smart Fridge Add-on"
+        ],
+        [
+          "School olympiads",
+          "Merit Pass, Sri Lanka Physics Olympiad; High Pass, Sri Lanka Mathematics Olympiad"
+        ]
+      ]
+    },
+    {
+      "title": "Leadership and volunteering",
+      "entries": [
+        [
+          "Program committee lead, Beyond the Pages 2.0",
+          "IEEE RAS"
+        ],
+        [
+          "Logistics committee member, Rise Up Mora 2026",
+          ""
+        ],
+        [
+          "Exhibition demonstrator, Techno Exhibition",
+          "Presented final-year ENTC projects during my first year"
+        ],
+        [
+          "Volunteer, Soyuru Sathkara",
+          "The Student Union’s support programme for GCE O/L students"
+        ],
+        [
+          "Quiz Club, D. S. Senanayake College",
+          "Senior committee member (2022/23), organizer (2023/24)"
+        ]
+      ]
+    },
+    {
+      "title": "Teaching",
+      "entries": [
+        [
+          "Instructor (intern), SailingPen Higher Education Center",
+          "Feb–Dec 2024. Taught sessions across multiple subjects."
+        ],
+        [
+          "Instructor (intern), Syzygy Higher Education Center",
+          "Feb–Oct 2024. Supported students through hands-on teaching."
+        ]
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "title": "PCB and hardware",
+      "items": [
+        "Altium Designer",
+        "2, 4 and 6-layer mixed-signal layout",
+        "LTspice",
+        "CadQuery",
+        "JLCPCB assembly",
+        "LCSC sourcing"
+      ]
+    },
+    {
+      "title": "Embedded",
+      "items": [
+        "ESP32 and ESP32-S3",
+        "RP2354B",
+        "STM32",
+        "Raspberry Pi",
+        "Arduino",
+        "FPGA with Quartus Prime"
+      ]
+    },
+    {
+      "title": "RF and communications",
+      "items": [
+        "GNU Radio",
+        "ANTSDR E200",
+        "ADALM-Pluto",
+        "DS-CDMA",
+        "BPSK to 64-QAM",
+        "LDPC coding"
+      ]
+    },
+    {
+      "title": "AI and computer vision",
+      "items": [
+        "PyTorch",
+        "TensorFlow and Keras",
+        "scikit-learn",
+        "Ultralytics YOLO",
+        "OpenCV",
+        "Edge Impulse"
+      ]
+    },
+    {
+      "title": "Robotics and simulation",
+      "items": [
+        "ROS 2",
+        "Webots",
+        "MATLAB"
+      ]
+    },
+    {
+      "title": "Languages and tools",
+      "items": [
+        "Python",
+        "C",
+        "C++",
+        "Rust",
+        "C#",
+        "Linux",
+        "Git"
+      ]
+    }
+  ]
+}

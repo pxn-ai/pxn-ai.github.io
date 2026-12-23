@@ -1,0 +1,16 @@
+---
+import Wave from './Wave.astro';
+---
+<div class="portrait" aria-hidden="true">
+  <div class="orbit"></div>
+  <Wave id="sky"/>
+  <svg class="person" viewBox="0 103 800 805">
+    <defs>
+      <clipPath id="silhouette">
+        <path d="M63 920 Q74 875 80 795 L89 658 Q87 592 127 560 L197 532 L279 483 L304 450 L315 447 L317 397 Q301 382 293 339 Q280 336 271 295 Q267 271 280 273 L275 239 Q270 206 292 171 L305 156 L327 142 L346 137 L356 129 L370 130 L386 124 L405 128 L418 125 L435 131 L449 134 Q499 145 515 194 Q523 210 517 263 L515 277 Q535 255 527 300 Q519 334 505 341 Q499 376 484 397 L482 440 L501 462 L516 481 L560 510 L650 549 Q704 567 710 613 L730 733 L747 845 L766 920 Z"/>
+      </clipPath>
+    </defs>
+    <image href="/assets/img/portrait.webp" width="800" height="1000" clip-path="url(#silhouette)"/>
+  </svg>
+  <img class="float" src="/assets/img/mm-bottom.webp" alt="" fetchpriority="high" width="1400" height="1341"/>
+</div>
